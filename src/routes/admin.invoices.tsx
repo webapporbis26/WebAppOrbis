@@ -71,6 +71,17 @@ function InvoicesPage() {
     }
   }, [draft]);
 
+  // The saved PDF is named after the document title — use the MBWS invoice
+  // number while a draft is open, instead of the site title.
+  const originalTitle = useRef(document.title);
+  useEffect(() => {
+    document.title = draft
+      ? draft.number
+        ? `MBWS Invoice ${draft.number}`
+        : "MBWS Invoice"
+      : originalTitle.current;
+  }, [draft]);
+
   const set = <K extends keyof Invoice>(key: K, value: Invoice[K]) =>
     setDraft((d) => (d ? { ...d, [key]: value } : d));
 

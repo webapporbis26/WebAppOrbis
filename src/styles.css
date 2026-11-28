@@ -251,9 +251,12 @@ html.lenis, html.lenis body {
 }
 
 /* ---------- Quotations print ---------- */
+/* margin: 0 so the browser prints NO header/footer of its own (no site title,
+   no page URL) — the portalled documents carry their own MBWS letterhead and
+   footer, and the print areas below supply the page margins instead. */
 @page {
   size: A4;
-  margin: 10mm;
+  margin: 0;
 }
 
 @media print {
@@ -266,6 +269,8 @@ html.lenis, html.lenis body {
     display: block !important;
     width: 100%;
     color: #1e293b;
+    /* Page margins the browser used to supply (see @page above). */
+    padding: 10mm 12mm;
   }
   #quotation-print-area *,
   #invoice-print-area * {
