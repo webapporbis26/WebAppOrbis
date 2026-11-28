@@ -473,7 +473,6 @@ function InvoicesPage() {
                       <span>Grand Total</span>
                       <span>{formatINR(total)}</span>
                     </div>
-                    <p className="pt-1 text-xs text-slate-400">GST: Not charged.</p>
                   </div>
                 </div>
 
