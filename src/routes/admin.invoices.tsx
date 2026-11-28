@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { createFileRoute, Navigate } from "@tanstack/react-router";
-import { Eye, Pencil, Plus, Printer, Save, Trash2, X } from "lucide-react";
+import { Eye, PanelRightClose, PanelRightOpen, Pencil, Plus, Printer, Save, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { InvoiceDocument } from "@/components/admin/InvoiceDocument";
 import { useAdminAuth } from "@/lib/admin/auth";
@@ -49,6 +49,15 @@ function InvoicesPage() {
   const [draft, setDraft] = useState<Invoice | null>(null);
   const [clientSource, setClientSource] = useState<string>("");
   const [products, setProducts] = useState<InvoiceProduct[]>(() => loadProducts());
+  const [previewHidden, setPreviewHidden] = useState<boolean>(
+    () => localStorage.getItem("wo_invoice_preview_hidden") === "1",
+  );
+  const togglePreview = () => {
+    setPreviewHidden((v) => {
+      localStorage.setItem("wo_invoice_preview_hidden", v ? "0" : "1");
+      return !v;
+    });
+  };
   const { items: leads } = useCollection<Record<string, any>>("wo_admin_leads");
   const printQueued = useRef(false);
 
@@ -182,20 +191,40 @@ function InvoicesPage() {
       {draft && (
         <div className="mb-8 grid gap-6 xl:grid-cols-12">
           {/* ============ Builder form ============ */}
-          <div className="space-y-5 xl:col-span-5">
+          <div className={previewHidden ? "space-y-5 xl:col-span-12" : "space-y-5 xl:col-span-5"}>
             <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
               <div className="mb-4 flex items-center justify-between">
                 <h2 className="font-display text-lg font-bold text-slate-900">
                   {draft.number ? `Edit ${draft.number}` : "New Invoice"}
                 </h2>
-                <button
-                  type="button"
-                  onClick={() => setDraft(null)}
-                  aria-label="Close builder"
-                  className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200"
-                >
-                  <X className="h-4 w-4" />
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={togglePreview}
+                    aria-label={previewHidden ? "Show live preview" : "Hide live preview"}
+                    title={
+                      previewHidden
+                        ? "Show live preview"
+                        : "Hide live preview — form gets full width"
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+                  >
+                    {previewHidden ? (
+                      <PanelRightOpen className="h-4 w-4" />
+                    ) : (
+                      <PanelRightClose className="h-4 w-4" />
+                    )}
+                    {previewHidden ? "Show preview" : "Hide preview"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDraft(null)}
+                    aria-label="Close builder"
+                    className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
 
               <div className="space-y-4">
@@ -532,17 +561,19 @@ function InvoicesPage() {
           </div>
 
           {/* ============ Live preview ============ */}
-          <div className="xl:col-span-7">
-            <div className="xl:sticky xl:top-0">
-              <div className="mb-2 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-400">
-                <span>Live Preview — MBWS Invoice (Non-GST)</span>
-                <span>Prints as A4 PDF</span>
-              </div>
-              <div className="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
-                <InvoiceDocument inv={draft} />
+          {!previewHidden && (
+            <div className="xl:col-span-7">
+              <div className="xl:sticky xl:top-0">
+                <div className="mb-2 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <span>Live Preview — MBWS Invoice (Non-GST)</span>
+                  <span>Prints as A4 PDF</span>
+                </div>
+                <div className="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+                  <InvoiceDocument inv={draft} />
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
       )}
 
