@@ -67,16 +67,6 @@ export function InvoiceDocument({ inv }: { inv: Invoice }) {
         {(inv.phone || inv.email) && <div>{[inv.phone, inv.email].filter(Boolean).join(" | ")}</div>}
       </div>
 
-      <SectionTitle>Invoice Details</SectionTitle>
-      <div className="text-[12.5px]">
-        <div>
-          <strong>Project / Reference:</strong> {inv.projectRef || "—"}
-        </div>
-        <div>
-          <strong>PO / Work Order No.:</strong> {inv.poNumber || "—"}
-        </div>
-      </div>
-
       <SectionTitle>Items &amp; Services</SectionTitle>
       <table className="mt-1 w-full border-collapse text-left">
         <MbwsTableHead

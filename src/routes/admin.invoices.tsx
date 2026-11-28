@@ -343,33 +343,6 @@ function InvoicesPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className={labelCls} htmlFor="inv-ref">
-                      Project / Reference
-                    </label>
-                    <input
-                      id="inv-ref"
-                      className={inputCls}
-                      value={draft.projectRef}
-                      onChange={(e) => set("projectRef", e.target.value)}
-                      placeholder="Project name or quotation number"
-                    />
-                  </div>
-                  <div>
-                    <label className={labelCls} htmlFor="inv-po">
-                      PO / Work Order No.
-                    </label>
-                    <input
-                      id="inv-po"
-                      className={inputCls}
-                      value={draft.poNumber}
-                      onChange={(e) => set("poNumber", e.target.value)}
-                      placeholder="If applicable"
-                    />
-                  </div>
-                </div>
-
                 <div>
                   <div className="mb-1.5 flex items-center justify-between gap-2">
                     <span className="text-sm font-semibold text-slate-700">Items &amp; Services</span>
