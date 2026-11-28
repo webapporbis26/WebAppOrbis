@@ -55,6 +55,55 @@ export function invoiceTotal(inv: Pick<Invoice, "items" | "discount">): number {
   return Math.max(0, invoiceSubtotal(inv) - (Number(inv.discount) || 0));
 }
 
+const ONES = [
+  "", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine",
+  "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen",
+  "Seventeen", "Eighteen", "Nineteen",
+];
+const TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+
+/** Words for a number below 1000 (Indian grouping: hundreds, then tens/ones). */
+function underThousand(n: number): string {
+  const parts: string[] = [];
+  const h = Math.floor(n / 100);
+  if (h > 0) parts.push(`${ONES[h]} Hundred`);
+  const rest = n % 100;
+  if (rest >= 20) {
+    parts.push(TENS[Math.floor(rest / 10)] + (rest % 10 ? ` ${ONES[rest % 10]}` : ""));
+  } else if (rest > 0) {
+    parts.push(ONES[rest]);
+  }
+  return parts.join(" ");
+}
+
+/** Words for a whole-rupee amount, Indian system (crore / lakh / thousand). */
+function rupeesToWords(n: number): string {
+  if (n === 0) return "Zero";
+  const parts: string[] = [];
+  const crore = Math.floor(n / 10000000);
+  const lakh = Math.floor((n % 10000000) / 100000);
+  const thousand = Math.floor((n % 100000) / 1000);
+  const rest = n % 1000;
+  if (crore > 0) parts.push(`${underThousand(crore)} Crore`);
+  if (lakh > 0) parts.push(`${underThousand(lakh)} Lakh`);
+  if (thousand > 0) parts.push(`${underThousand(thousand)} Thousand`);
+  if (rest > 0) parts.push(underThousand(rest));
+  return parts.join(" ");
+}
+
+/**
+ * "Rupees Six Thousand only." — auto-filled Amount in Words for an invoice
+ * total, Indian numbering with paise (e.g. 6000.50 → "Rupees Six Thousand
+ * and Fifty Paise only.").
+ */
+export function inrAmountInWords(amount: number): string {
+  const total = Math.max(0, Math.round((Number(amount) || 0) * 100) / 100);
+  const rupees = Math.floor(total);
+  const paise = Math.round((total - rupees) * 100);
+  const words = `Rupees ${rupeesToWords(rupees)}`;
+  return paise > 0 ? `${words} and ${rupeesToWords(paise)} Paise only.` : `${words} only.`;
+}
+
 function readStored<T>(key: string): T[] {
   if (typeof window === "undefined") return [];
   try {

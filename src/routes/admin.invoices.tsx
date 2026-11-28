@@ -13,6 +13,7 @@ import {
   deleteInvoice,
   invoiceSubtotal,
   invoiceTotal,
+  inrAmountInWords,
   loadInvoices,
   loadProducts,
   saveInvoice,
@@ -167,6 +168,14 @@ function InvoicesPage() {
 
   const subtotal = draft ? invoiceSubtotal(draft) : 0;
   const total = draft ? invoiceTotal(draft) : 0;
+
+  // Auto-fill Amount in Words from the grand total while the field is still
+  // blank — a hand-typed value is never overwritten.
+  useEffect(() => {
+    if (!draft || draft.amountInWords.trim() !== "") return;
+    set("amountInWords", inrAmountInWords(total));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [total, draft?.id]);
 
   return (
     <div>

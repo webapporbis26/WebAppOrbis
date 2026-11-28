@@ -4,7 +4,7 @@
 // Only the client, dates, items, charges and payment details come from data.
 import { MBWS_COMPANY, formatDateShort, formatINR } from "@/lib/admin/quotations";
 import { MBWS_NAVY, MbwsFooter, MbwsLetterhead, MbwsTableHead, mbwsTd } from "./QuotationDocument";
-import { invoiceSubtotal, invoiceTotal, type Invoice } from "@/lib/admin/invoices";
+import { invoiceSubtotal, invoiceTotal, inrAmountInWords, type Invoice } from "@/lib/admin/invoices";
 
 const INVOICE_TITLE_COLOR = "#0e6b7a";
 
@@ -106,7 +106,7 @@ export function InvoiceDocument({ inv }: { inv: Invoice }) {
 
       <p className="mt-3">
         <strong>Amount in Words:</strong>{" "}
-        {inv.amountInWords ? inv.amountInWords : "Rupees ______________________________ only."}
+        {inv.amountInWords.trim() ? inv.amountInWords : inrAmountInWords(total)}
       </p>
       <p className="mt-1 text-slate-600">GST: Not charged.</p>
 
