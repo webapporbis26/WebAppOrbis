@@ -127,10 +127,6 @@ export function InvoiceDocument({ inv }: { inv: Invoice }) {
       {inv.notes && <p>{inv.notes}</p>}
       <ul className="ml-4 mt-1 list-disc space-y-0.5 text-slate-600">
         <li>Please make payment by the due date mentioned above.</li>
-        <li>
-          Domain, hosting, SSL and business email services are subject to the stated renewal period and provider
-          terms, where applicable.
-        </li>
       </ul>
 
       <div className="mt-10 break-inside-avoid">
