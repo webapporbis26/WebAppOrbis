@@ -46,10 +46,10 @@ export function Footer() {
           <div className="md:border-l md:border-white/10 md:pl-10">
             <h3 className="text-sm font-bold mb-4">Follow Us</h3>
             <div className="flex flex-row items-center gap-3">
-              <a href="https://www.facebook.com/profile.php?id=61577380003721" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:-translate-y-1 transition-all duration-300 bg-white/10 hover:bg-[#1877F2] p-3 rounded-full group">
+              <a href="https://www.facebook.com/profile.php?id=61596596142012" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:-translate-y-1 transition-all duration-300 bg-white/10 hover:bg-[#1877F2] p-3 rounded-full group">
                 <Facebook className="w-5 h-5 text-slate-300 group-hover:text-white transition-colors" />
               </a>
-              <a href="https://www.instagram.com/enem.pvt.ltd?igsh=aGZ2NGc1ODM3aWZ4" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:-translate-y-1 transition-all duration-300 bg-white/10 hover:bg-[#E4405F] p-3 rounded-full group">
+              <a href="https://www.instagram.com/webapp_orbis/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:-translate-y-1 transition-all duration-300 bg-white/10 hover:bg-[#E4405F] p-3 rounded-full group">
                 <Instagram className="w-5 h-5 text-slate-300 group-hover:text-white transition-colors" />
               </a>
               <a href="https://www.youtube.com/@e_n_e_m?si=qJcn3W7-psF0OWvR" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="hover:-translate-y-1 transition-all duration-300 bg-white/10 hover:bg-[#FF0000] p-3 rounded-full group">

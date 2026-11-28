@@ -192,8 +192,8 @@ function Contact() {
               <span className="block text-center text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Follow Us</span>
               <div className="flex justify-center items-center gap-4">
                 {[
-                  { icon: Facebook, href: "https://facebook.com" },
-                  { icon: Instagram, href: "https://instagram.com" },
+                  { icon: Facebook, href: "https://www.facebook.com/profile.php?id=61596596142012" },
+                  { icon: Instagram, href: "https://www.instagram.com/webapp_orbis/" },
                   { icon: Linkedin, href: "https://linkedin.com" },
                   { icon: Twitter, href: "https://twitter.com" },
                   { icon: Github, href: "https://github.com" },
