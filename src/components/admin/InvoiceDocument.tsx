@@ -91,10 +91,12 @@ export function InvoiceDocument({ inv }: { inv: Invoice }) {
           <span className="text-slate-600">Subtotal</span>
           <span className="font-medium">{formatINR(subtotal)}</span>
         </div>
-        <div className="flex justify-between border-b border-slate-200 py-1">
-          <span className="text-slate-600">Discount (if applicable)</span>
-          <span className="font-medium">{formatINR(discount)}</span>
-        </div>
+        {discount > 0 && (
+          <div className="flex justify-between border-b border-slate-200 py-1">
+            <span className="text-slate-600">Discount</span>
+            <span className="font-medium">{formatINR(discount)}</span>
+          </div>
+        )}
         <div
           className="flex justify-between bg-slate-100 px-2 py-1.5 font-bold text-slate-900"
           style={{ printColorAdjust: "exact" }}
@@ -108,8 +110,6 @@ export function InvoiceDocument({ inv }: { inv: Invoice }) {
         <strong>Amount in Words:</strong>{" "}
         {inv.amountInWords.trim() ? inv.amountInWords : inrAmountInWords(total)}
       </p>
-      <p className="mt-1 text-slate-600">GST: Not charged.</p>
-
       <SectionTitle>Payment Details</SectionTitle>
       {paymentLines.length === 0 ? (
         <p className="text-slate-500">—</p>
