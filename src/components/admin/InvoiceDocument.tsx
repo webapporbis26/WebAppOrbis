@@ -130,11 +130,7 @@ export function InvoiceDocument({ inv }: { inv: Invoice }) {
       </ul>
 
       <div className="mt-10 break-inside-avoid">
-        <div className="text-[12px] text-slate-600">For {MBWS_COMPANY.name}</div>
-        <div className="mt-8 w-56 border-t border-slate-400 pt-1 text-[11px] text-slate-500">
-          Authorized Signatory
-        </div>
-        <p className="mt-4 font-medium text-slate-900">Thank you for your business.</p>
+        <p className="font-medium text-slate-900">Thank you for your business.</p>
         <p className="text-[11px] text-slate-400">This is a computer-generated invoice.</p>
       </div>
       <MbwsFooter />
