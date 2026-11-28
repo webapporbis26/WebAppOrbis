@@ -29,8 +29,6 @@ export type Invoice = {
   email: string;
   phone: string;
   address: string;
-  projectRef: string;
-  poNumber: string;
   items: InvoiceItem[];
   discount: number;
   amountInWords: string;
@@ -120,8 +118,6 @@ export function blankInvoice(): Invoice {
     email: "",
     phone: "",
     address: "",
-    projectRef: "",
-    poNumber: "",
     items: [],
     discount: 0,
     amountInWords: "",
