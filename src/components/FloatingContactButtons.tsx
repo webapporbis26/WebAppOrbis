@@ -18,7 +18,7 @@ export function FloatingContactButtons() {
 
       {/* WhatsApp Button */}
       <a
-        href="https://wa.me/917736003018"
+        href="https://wa.me/919526922999"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"

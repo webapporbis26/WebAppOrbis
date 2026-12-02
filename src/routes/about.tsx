@@ -217,13 +217,13 @@ function About() {
                     <span className="block text-[15px] font-bold text-slate-900 group-hover:text-blue-600 transition-colors">info@webapporbis.com</span>
                   </span>
                 </a>
-                <a href="tel:+917736003018" className="flex items-center gap-4 group w-fit">
+                <a href="tel:+919526922999" className="flex items-center gap-4 group w-fit">
                   <span className="w-11 h-11 rounded-full bg-green-100 flex items-center justify-center shrink-0 group-hover:bg-green-200 transition-colors">
                     <Phone className="w-[18px] h-[18px] text-green-600" />
                   </span>
                   <span>
                     <span className="block text-[12px] text-slate-500">Call Us</span>
-                    <span className="block text-[15px] font-bold text-slate-900 group-hover:text-blue-600 transition-colors">+91 7736 003 018</span>
+                    <span className="block text-[15px] font-bold text-slate-900 group-hover:text-blue-600 transition-colors">+91 95269 22999</span>
                   </span>
                 </a>
               </div>

@@ -50,7 +50,7 @@ function Contact() {
       const whatsappText = encodeURIComponent(
         `*New Website Lead*\n\n*Name:* ${leadData.contact}\n*Email:* ${leadData.email}\n*Phone:* ${leadData.phone}\n*Subject:* ${leadData.service}\n*Message:* ${leadData.notes}`
       );
-      window.open(`https://wa.me/917736003018?text=${whatsappText}`, "_blank");
+      window.open(`https://wa.me/919526922999?text=${whatsappText}`, "_blank");
     } catch (error) {
       console.error("Failed to submit lead", error);
       alert("Something went wrong. Please try again later.");
@@ -153,8 +153,21 @@ function Contact() {
                   </div>
                   <div>
                     <span className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">Phone</span>
-                    <a href="tel:+917736003018" className="text-[14px] font-semibold text-slate-700 hover:text-blue-600 transition-colors">
-                      +91 7736 003 018
+                    <a href="tel:+919526922999" className="text-[14px] font-semibold text-slate-700 hover:text-blue-600 transition-colors">
+                      +91 95269 22999
+                    </a>
+                  </div>
+                </div>
+
+                {/* Sales */}
+                <div className="flex items-start gap-4 group">
+                  <div className="w-10 h-10 rounded-full bg-blue-50/50 flex items-center justify-center text-blue-600 shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
+                    <Phone className="w-4 h-4 stroke-[2.2]" />
+                  </div>
+                  <div>
+                    <span className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">Sales</span>
+                    <a href="tel:+919526822999" className="text-[14px] font-semibold text-slate-700 hover:text-blue-600 transition-colors">
+                      +91 95268 22999
                     </a>
                   </div>
                 </div>

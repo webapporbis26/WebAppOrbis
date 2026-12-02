@@ -7,7 +7,7 @@ interface LeadModalProps {
   onClose: () => void
 }
 
-const WHATSAPP_NUMBER = "917736003018"
+const WHATSAPP_NUMBER = "919526922999"
 
 export function LeadModal({ open, service, onClose }: LeadModalProps) {
   const [name, setName] = useState("")
