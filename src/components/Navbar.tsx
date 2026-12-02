@@ -203,7 +203,7 @@ export function Navbar() {
           {/* Quick Contact Buttons row at the absolute bottom of the screen (styled same as normal MobileBottomBar) */}
           <div className="absolute bottom-0 left-0 right-0 z-20 flex h-[calc(2.75rem+env(safe-area-inset-bottom))] pb-[env(safe-area-inset-bottom)] w-full lg:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.15)] font-sans">
             <a 
-              href="tel:+917736003018" 
+              href="tel:+919526922999" 
               className="flex-1 flex items-center justify-center gap-2 bg-[#6b72ff] text-white text-[12px] font-bold tracking-wide hover:bg-[#565cef] transition-colors"
             >
               <Phone className="w-4 h-4" strokeWidth={2.5} />
@@ -217,7 +217,7 @@ export function Navbar() {
               MAIL US
             </a>
             <a 
-              href="https://wa.me/917736003018" 
+              href="https://wa.me/919526922999" 
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 flex items-center justify-center gap-2 bg-[#ffcc00] text-black text-[12px] font-bold tracking-wide hover:bg-[#e6b800] transition-colors"
